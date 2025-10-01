@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MathMind Web</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>MathMind Web Version</h1>
+    <div id="chat-container"></div>
+    <input type="text" id="message-input">
+    <button onclick="sendMessage()">Send</button>
+    
+    <script>
+        async function sendMessage() {
+            const message = document.getElementById('message-input').value;
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: message})
+            });
+            const data = await response.json();
+            // Add to chat
+        }
+    </script>
+</body>
+</html>
